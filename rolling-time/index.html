@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>زمان نورد آلومینیوم</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#1f4e79">
+<style>
+:root{--bg:#f3f5f7;--card:#fff;--tx:#17202a;--mut:#5b6773;--ln:#cdd4db;--ac:#1f4e79;--bad:#b42318;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#10151a;--card:#19212a;--tx:#e8edf2;--mut:#9aa7b4;--ln:#35424f;--ac:#3f7fb8;--bad:#ff8a80;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:560px;padding:12px;background:var(--bg);color:var(--tx);font:16px/1.7 Vazirmatn,Tahoma,system-ui,sans-serif}
+h1{font-size:19px;font-weight:600;margin:4px 0 12px}h2{font-size:15px;font-weight:600;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:12px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:13px;color:var(--mut)}
+input,select,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--ln);border-radius:8px;min-height:48px;width:100%;padding:8px}
+input{direction:ltr;text-align:center;font-size:19px;margin-top:4px}
+select{margin-top:4px}button{cursor:pointer}
+input[aria-invalid=true]{border-color:var(--bad)}
+.pass{display:grid;grid-template-columns:1fr 1fr 48px;gap:8px;align-items:end;margin-bottom:8px}
+.del{color:var(--bad)}
+.big{font-size:30px;font-weight:600;font-variant-numeric:tabular-nums;margin:0}
+.mut{color:var(--mut);font-size:13px;margin:4px 0 0}
+.err{color:var(--bad);margin:0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:14px;margin-top:8px}
+th,td{border-bottom:1px solid var(--ln);padding:8px 4px;text-align:center}
+th{font-weight:600}
+</style>
+</head>
+<body>
+<h1>محاسبه زمان نورد آلومینیوم</h1>
+
+<section class="card grid">
+  <label>وزن ورودی (kg)<input id="weight" inputmode="decimal"></label>
+  <label>عرض ورق (mm)<input id="width" inputmode="decimal"></label>
+  <label>واحد ضخامت<select id="unit"><option value="mm">میلی‌متر</option><option value="um">میکرون</option></select></label>
+  <label>ضخامت ورودی<input id="h0" inputmode="decimal"></label>
+  <label>چگالی (g/cm³)<input id="density" inputmode="decimal" value="2.71"></label>
+  <label>توقف هر پاس (دقیقه)<input id="setup" inputmode="decimal" value="0"></label>
+</section>
+
+<section class="card">
+  <h2>پاس‌ها</h2>
+  <div id="passes"></div>
+  <button type="button" id="add">افزودن پاس</button>
+</section>
+
+<section class="card" aria-live="polite">
+  <h2>نتیجه</h2>
+  <div id="result"></div>
+</section>
+
+<p class="mut">سرعت، سرعت خروجی نورد است. زمان شتاب‌گیری، کاهش سرعت، پارگی و ضایعات سر و ته حساب نشده، پس زمان واقعی بیشتر است.</p>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
