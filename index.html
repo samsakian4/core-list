@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>کرهای سالن سپراتور</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#0f766e">
+<style>
+:root{--bg:#f4f6f6;--card:#fff;--tx:#14201f;--ln:#cbd5d4;--ac:#0f766e;--bad:#dc2626;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#101615;--card:#1a2322;--tx:#e8efee;--ln:#3a4a47;color-scheme:dark}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:560px;padding:12px;background:var(--bg);color:var(--tx);font:16px Tahoma,system-ui,sans-serif}
+h1{font-size:18px;margin:4px 0 12px}h2{font-size:15px;margin:0 0 8px}
+button,input{font:inherit;color:inherit;background:var(--card);border:1px solid var(--ln);border-radius:10px;min-height:48px;padding:8px 12px}
+button{cursor:pointer}.on,.pri{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:bold}
+.tabs,.row{display:flex;gap:8px;margin-bottom:12px}.tabs button,.row button{flex:1}
+.card{background:var(--card);border-radius:12px;padding:12px;margin-bottom:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:8px}label{font-size:13px}
+input{width:100%;margin-top:4px;font-size:20px;text-align:center}
+form button{grid-column:1/-1}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--ln);padding:8px 4px;text-align:center}
+td button{min-height:40px;padding:4px 10px}.del{color:var(--bad)}
+tfoot td{font-weight:bold}.empty{text-align:center;opacity:.6;margin:8px 0}
+</style>
+</head>
+<body>
+<h1>لیست‌برداری کرهای سالن سپراتور</h1>
+<div class="tabs" id="views"><button data-view="entry" class="on">ثبت</button><button data-view="report">گزارش</button></div>
+
+<main id="entry">
+  <div class="tabs" id="sheets"><button data-sheet="76" class="on">لوله ۷۶</button><button data-sheet="152">لوله ۱۵۲</button></div>
+  <form id="form" class="card" autocomplete="off">
+    <label>عرض<input id="width" inputmode="decimal" enterkeyhint="next"></label>
+    <label>تعداد<input id="count" inputmode="numeric" enterkeyhint="done"></label>
+    <button class="pri" id="add">ثبت</button>
+    <button type="button" id="cancel" hidden>انصراف از ویرایش</button>
+  </form>
+  <div class="card" id="list"></div>
+</main>
+
+<main id="report" hidden>
+  <div id="tables"></div>
+  <div class="row"><button class="pri" id="excel">خروجی اکسل</button><button class="del" id="clear">پاک کردن همه</button></div>
+</main>
+
+<script src="xlsx.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
